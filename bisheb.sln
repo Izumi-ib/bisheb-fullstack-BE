@@ -1,0 +1,58 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.8.0.0
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{3D5F9E8A-7B4C-4D2E-8F1A-2C5B9E6D7F4A}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{4E6A0F9B-8C5D-5E3F-9G2B-3D6C0F7E8G5B}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Bisheb.Aspire.AppHost", "src\Bisheb.Aspire.AppHost\Bisheb.Aspire.AppHost.csproj", "{5F7B1G0C-9D6E-6F4G-0H3C-4E7D1G8F9H6C}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Bisheb.Aspire.ServiceDefaults", "src\Bisheb.Aspire.ServiceDefaults\Bisheb.Aspire.ServiceDefaults.csproj", "{6G8C2H1D-0E7F-7G5H-1I4D-5F8E2H9G0I7D}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Bisheb.Api", "src\Bisheb.Api\Bisheb.Api.csproj", "{7H9D3I2E-1F8G-8H6I-2J5E-6G9F3I0H1J8E}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Bisheb.Core", "src\Bisheb.Core\Bisheb.Core.csproj", "{8I0E4J3F-2G9H-9I7J-3K6F-7H0G4J1I2K9F}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Bisheb.Infrastructure", "src\Bisheb.Infrastructure\Bisheb.Infrastructure.csproj", "{9J1F5K4G-3H0I-0J8K-4L7G-8I1H5K2J3L0G}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Bisheb.Persistence", "src\Bisheb.Persistence\Bisheb.Persistence.csproj", "{0K2G6L5H-4I1J-1K9L-5M8H-9J2I6L3K4M1H}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Bisheb.Tests.Unit", "tests\Bisheb.Tests.Unit\Bisheb.Tests.Unit.csproj", "{1L3H7M6I-5J2K-2L0M-6N9I-0K3J7M4L5N2I}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{5F7B1G0C-9D6E-6F4G-0H3C-4E7D1G8F9H6C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5F7B1G0C-9D6E-6F4G-0H3C-4E7D1G8F9H6C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5F7B1G0C-9D6E-6F4G-0H3C-4E7D1G8F9H6C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5F7B1G0C-9D6E-6F4G-0H3C-4E7D1G8F9H6C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{6G8C2H1D-0E7F-7G5H-1I4D-5F8E2H9G0I7D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6G8C2H1D-0E7F-7G5H-1I4D-5F8E2H9G0I7D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6G8C2H1D-0E7F-7G5H-1I4D-5F8E2H9G0I7D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6G8C2H1D-0E7F-7G5H-1I4D-5F8E2H9G0I7D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{7H9D3I2E-1F8G-8H6I-2J5E-6G9F3I0H1J8E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7H9D3I2E-1F8G-8H6I-2J5E-6G9F3I0H1J8E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7H9D3I2E-1F8G-8H6I-2J5E-6G9F3I0H1J8E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7H9D3I2E-1F8G-8H6I-2J5E-6G9F3I0H1J8E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{8I0E4J3F-2G9H-9I7J-3K6F-7H0G4J1I2K9F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8I0E4J3F-2G9H-9I7J-3K6F-7H0G4J1I2K9F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8I0E4J3F-2G9H-9I7J-3K6F-7H0G4J1I2K9F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8I0E4J3F-2G9H-9I7J-3K6F-7H0G4J1I2K9F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{9J1F5K4G-3H0I-0J8K-4L7G-8I1H5K2J3L0G}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9J1F5K4G-3H0I-0J8K-4L7G-8I1H5K2J3L0G}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9J1F5K4G-3H0I-0J8K-4L7G-8I1H5K2J3L0G}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9J1F5K4G-3H0I-0J8K-4L7G-8I1H5K2J3L0G}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0K2G6L5H-4I1J-1K9L-5M8H-9J2I6L3K4M1H}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0K2G6L5H-4I1J-1K9L-5M8H-9J2I6L3K4M1H}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0K2G6L5H-4I1J-1K9L-5M8H-9J2I6L3K4M1H}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0K2G6L5H-4I1J-1K9L-5M8H-9J2I6L3K4M1H}.Release|Any CPU.Build.0 = Release|Any CPU
+		{1L3H7M6I-5J2K-2L0M-6N9I-0K3J7M4L5N2I}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1L3H7M6I-5J2K-2L0M-6N9I-0K3J7M4L5N2I}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1L3H7M6I-5J2K-2L0M-6N9I-0K3J7M4L5N2I}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1L3H7M6I-5J2K-2L0M-6N9I-0K3J7M4L5N2I}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal
