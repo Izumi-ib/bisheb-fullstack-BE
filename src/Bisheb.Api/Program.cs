@@ -1,12 +1,18 @@
+using Bisheb.Api.Hubs;
 using Bisheb.Aspire.ServiceDefaults;
+using Bisheb.Core.Entities;
 using Bisheb.Infrastructure;
+using Bisheb.Infrastructure.Metrics;
 using Bisheb.Persistence;
 using Hangfire;
 using Hangfire.PostgreSql;
 using MassTransit;
+using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.EntityFrameworkCore;
 using Serilog;
+using System.Text.Json.Serialization;
 
-var builder = WebApplicationBuilder.CreateBuilder(args);
+var builder = WebApplication.CreateBuilder(args);
 
 // Serilog
 Log.Logger = new LoggerConfiguration()
@@ -21,7 +27,8 @@ builder.Host.UseSerilog();
 builder.Host.AddServiceDefaults();
 
 // Add services
-builder.Services.AddControllers();
+builder.Services.AddControllers()
+    .AddJsonOptions(options => options.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter()));
 builder.Services.AddSignalR();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
@@ -35,6 +42,24 @@ builder.Services.AddCors(options =>
               .AllowCredentials();
     });
 });
+
+// Auth: cookie session. Simple on purpose for v1 — no JWT/refresh-token
+// machinery (CLAUDE.md: "deliberately simple v1").
+builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
+    .AddCookie(options =>
+    {
+        options.Cookie.Name = "bisheb_session";
+        options.Cookie.HttpOnly = true;
+        options.Cookie.SameSite = SameSiteMode.Lax;
+        options.ExpireTimeSpan = TimeSpan.FromDays(14);
+        options.SlidingExpiration = true;
+        options.Events.OnRedirectToLogin = context =>
+        {
+            context.Response.StatusCode = StatusCodes.Status401Unauthorized;
+            return Task.CompletedTask;
+        };
+    });
+builder.Services.AddAuthorization();
 
 // Database
 var connectionString = builder.Configuration.GetConnectionString("bishep-db")
@@ -71,6 +96,11 @@ using (var scope = app.Services.CreateScope())
 {
     var db = scope.ServiceProvider.GetRequiredService<BishebDbContext>();
     await db.Database.MigrateAsync();
+
+    if (app.Environment.IsDevelopment())
+    {
+        await SeedDevAccountAsync(db);
+    }
 }
 
 if (app.Environment.IsDevelopment())
@@ -81,8 +111,36 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 app.UseCors("AllowFrontend");
+app.UseAuthentication();
+app.UseAuthorization();
 app.MapControllers();
 app.MapHangfireDashboard("/hangfire");
 app.MapHub<NotificationHub>("/hubs/notifications");
 
+RecurringJob.AddOrUpdate<MetricsRetentionJob>(
+    "metrics-retention",
+    job => job.PurgeOldEventsAsync(CancellationToken.None),
+    Cron.Daily);
+
 await app.RunAsync();
+
+// Dev-only convenience so you don't have to sign up on every fresh database.
+// Never runs outside Development — real environments get real accounts.
+static async Task SeedDevAccountAsync(BishebDbContext db)
+{
+    const string email = "admin@bisheb.local";
+    var exists = await db.Users.AnyAsync(u => u.Email == email);
+    if (exists)
+    {
+        return;
+    }
+
+    db.Users.Add(new User
+    {
+        Email = email,
+        FullName = "Admin",
+        PasswordHash = BCrypt.Net.BCrypt.HashPassword("admin12345"),
+        IsAdmin = true,
+    });
+    await db.SaveChangesAsync();
+}
