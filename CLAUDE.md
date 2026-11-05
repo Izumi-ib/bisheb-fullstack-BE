@@ -30,6 +30,7 @@ gRPC between internal services was discussed early in planning as a later-stage 
 ## Process rules (project-wide, apply to all three repos)
 
 - **Every PR must reference a Jira ticket key (`BI-123`) in its title.** Commit messages referencing the key are a nice-to-have, not required.
+- **Every Jira ticket title starts with `[BE]`** (this repo) or `[FE]` (the frontend repo), so the backlog is scannable by repo at a glance.
 - **Do not start non-trivial work without an existing ticket covering it.** If you're about to write more than a trivial fix, stop and either find the matching `BI-` ticket or create one first, then reference it in the PR. This project previously had substantial feature work built and pushed with no corresponding tickets — that's the failure mode this rule exists to prevent. When in doubt, create the ticket; a tiny bit of Jira overhead is cheaper than another untracked batch of work.
 - No `Co-Authored-By: Claude` or similar AI-attribution trailers in commits or PRs (see the project-level `.claude/CLAUDE.md` for the full rule).
 
